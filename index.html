@@ -9,8 +9,18 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>Study App</title>
-    <script type="module" crossorigin src="./assets/index-BrMBrrPj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-6BTRIxh-.css">
+    <script>
+      // Light or dark before the page is drawn (the switch is in src/theme.tsx).
+      (function () {
+        var c = localStorage.getItem('studyapp-theme');
+        var dark = c === 'dark' || (c !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && dark) m.setAttribute('content', '#0e1117');
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CNVM-_-6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-w2S1RTL0.css">
   </head>
   <body>
     <div id="root"></div>
